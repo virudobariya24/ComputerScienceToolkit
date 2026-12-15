@@ -1,0 +1,27 @@
+{# Usage: {% include "common/table.html" with id="tracks-table" headers=headers rows=rows empty_text="No records found." %} #}
+<div class="table-wrapper">
+  <table {% if id %}id="{{ id }}"{% endif %} class="common-table">
+    <thead>
+      <tr>
+        {% for header in headers %}
+          <th>{{ header }}</th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+        <tr>
+          {% for cell in row %}
+            <td>{{ cell }}</td>
+          {% endfor %}
+        </tr>
+      {% empty %}
+        <tr>
+          <td colspan="{{ headers|length|default:1 }}" class="table-empty">
+            {{ empty_text|default:"No data available." }}
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

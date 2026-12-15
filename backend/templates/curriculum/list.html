@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card">
+  <h1>Curriculum</h1>
+  <p class="muted">Published courses from <code>backend/apps/curriculum/</code>.</p>
+
+  {% if courses %}
+    <div class="grid-cards">
+      {% for course in courses %}
+        <article class="card">
+          <h3>{{ course.title }}</h3>
+          <p class="muted">{{ course.description|default:"No description provided." }}</p>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="muted">No published courses in the database yet. Add courses via Django Admin or the Curriculum API.</p>
+  {% endif %}
+</section>
+{% endblock %}

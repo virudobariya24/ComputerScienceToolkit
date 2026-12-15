@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero card">
+  <h1>Computer Science ToolKit</h1>
+  <p class="muted">
+    Starter platform connecting the <strong>Public Website</strong>, <strong>Curriculum</strong>,
+    and <strong>User Panel</strong> on Django + DRF + PostgreSQL.
+  </p>
+  <div class="actions-row">
+    <a href="{% url 'curriculum:list' %}" class="btn btn-primary">Explore Curriculum</a>
+    <a href="{% url 'user_panel:dashboard' %}" class="btn btn-secondary">My Dashboard</a>
+    {% include "common/button.html" with label="Architecture Info" variant="secondary" onclick="DialogHelper.open('arch-dialog')" %}
+  </div>
+</section>
+
+<section class="card">
+  <h2>Featured Curriculum Tracks</h2>
+  {% include "common/table.html" with id="public-tracks-table" headers=track_headers rows=track_rows empty_text="No tracks published yet." %}
+</section>
+
+{% include "common/dialog.html" with id="arch-dialog" title="Folder & App Structure" body="<p><strong>backend/config/</strong>: Django settings &amp; routing.<br><strong>backend/apps/core/</strong>: Mentor-owned shared contracts &amp; base models.<br><strong>backend/apps/public_site/</strong>: Public Website pages &amp; API.<br><strong>backend/apps/curriculum/</strong>: Courses &amp; modules.<br><strong>backend/apps/user_panel/</strong>: Authenticated User Panel.</p>" %}
+{% endblock %}

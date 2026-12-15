@@ -1,0 +1,69 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="header-bar">
+      <a href="{% url 'public_site:home' %}" class="brand-lockup" aria-label="CS ToolKit Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M11 10L5 16L11 22" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M21 10L27 16L21 22" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M18 8L14 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">CS ToolKit</span>
+          <span class="brand-subtitle">Computer Science</span>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        id="nav-toggle"
+        class="nav-toggle"
+        aria-label="Toggle navigation menu"
+        aria-controls="main-nav"
+        aria-expanded="false"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <nav id="main-nav" class="nav-links" aria-label="Main navigation">
+      <a href="{% url 'public_site:home' %}" class="nav-item {% if request.resolver_match.app_name == 'public_site' and request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a>
+      <a href="{% url 'curriculum:list' %}" class="nav-item {% if request.resolver_match.app_name == 'curriculum' %}active{% endif %}">Curriculum</a>
+      <a href="{% url 'user_panel:dashboard' %}" class="nav-item {% if request.resolver_match.app_name == 'user_panel' %}active{% endif %}">Dashboard</a>
+      <a href="{% url 'web_admin:dashboard' %}" data-admin-only class="nav-item {% if request.resolver_match.app_name == 'web_admin' %}active{% endif %} {% if not request.user.is_staff or request.resolver_match.app_name == 'user_panel' %}hidden{% endif %}">Web Admin</a>
+      <a href="{% url 'public_site:login' %}" id="nav-login-link" class="nav-cta {% if request.resolver_match.url_name == 'login' %}active{% endif %}">Sign In</a>
+
+      <div id="nav-profile-menu" class="profile-menu hidden">
+        <button
+          type="button"
+          id="profile-menu-btn"
+          class="profile-trigger"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="profile-dropdown"
+        >
+          <span id="profile-avatar" class="profile-avatar">U</span>
+          <span id="profile-username" class="profile-username">Account</span>
+          <svg class="profile-chevron" viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+
+        <div id="profile-dropdown" class="profile-dropdown hidden" role="menu">
+          <div class="profile-dropdown-header">
+            <strong id="profile-dropdown-name">User</strong>
+            <span id="profile-dropdown-role" class="profile-role-badge">Student</span>
+          </div>
+          <a href="{% url 'user_panel:dashboard' %}" class="profile-dropdown-item" role="menuitem">My Dashboard</a>
+          <div class="profile-dropdown-divider"></div>
+          <button type="button" id="nav-logout-btn" class="profile-dropdown-item profile-logout-btn" role="menuitem" onclick="AuthHelper.logout()">
+            Sign Out
+          </button>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>

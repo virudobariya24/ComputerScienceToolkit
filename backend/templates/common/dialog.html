@@ -1,0 +1,30 @@
+{# Usage: {% include "common/dialog.html" with id="info-dialog" title="Details" body="<p>...</p>" %} #}
+<div
+  id="{{ id|default:'common-dialog' }}"
+  class="dialog-backdrop hidden"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="{{ id|default:'common-dialog' }}-title"
+>
+  <div class="dialog-card">
+    <div class="dialog-header">
+      <h3 id="{{ id|default:'common-dialog' }}-title">{{ title|default:'Dialog' }}</h3>
+      <button
+        type="button"
+        class="dialog-close"
+        aria-label="Close"
+        onclick="DialogHelper.close('{{ id|default:'common-dialog' }}')"
+      >&times;</button>
+    </div>
+    <div class="dialog-body" id="{{ id|default:'common-dialog' }}-body">
+      {{ body|default:''|safe }}
+    </div>
+    <div class="dialog-footer">
+      <button
+        type="button"
+        class="btn btn-secondary"
+        onclick="DialogHelper.close('{{ id|default:'common-dialog' }}')"
+      >Close</button>
+    </div>
+  </div>
+</div>

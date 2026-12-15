@@ -1,0 +1,10 @@
+{# Usage: {% include "common/button.html" with label="Submit" type="submit" variant="primary" id="btn-submit" onclick="..." %} #}
+<button
+  type="{{ type|default:'button' }}"
+  {% if id %}id="{{ id }}"{% endif %}
+  class="btn btn-{{ variant|default:'primary' }} {{ extra_class|default:'' }}"
+  {% if onclick %}onclick="{{ onclick }}"{% endif %}
+  {% if disabled %}disabled{% endif %}
+>
+  {{ label|default:'Button' }}
+</button>

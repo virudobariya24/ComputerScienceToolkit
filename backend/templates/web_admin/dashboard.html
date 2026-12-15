@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card">
+  <div class="panel-header">
+    <div>
+      <h1>Web Admin</h1>
+      <p class="muted" id="admin-status">Loading admin summary...</p>
+    </div>
+    <div class="actions-row">
+      {% include "common/button.html" with label="New Course" variant="primary" onclick="DialogHelper.open('new-course-dialog')" %}
+      {% include "common/button.html" with label="Refresh" variant="secondary" onclick="loadAdminSummary()" %}
+    </div>
+  </div>
+
+  <div id="admin-auth-notice" class="form-error hidden">
+    Admin JWT access required. <a href="{% url 'public_site:login' %}">Sign in</a> with a staff account.
+  </div>
+
+  <div id="admin-content" class="hidden">
+    <div class="grid-cards">
+      <article class="card">
+        <div class="muted">Total Users</div>
+        <h2 id="stat-users">0</h2>
+      </article>
+      <article class="card">
+        <div class="muted">Total Courses</div>
+        <h2 id="stat-courses">0</h2>
+      </article>
+      <article class="card">
+        <div class="muted">Announcements</div>
+        <h2 id="stat-announcements">0</h2>
+      </article>
+    </div>
+
+    <h2>Courses</h2>
+    <div class="table-wrapper">
+      <table class="common-table" id="admin-courses-table">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Slug</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="admin-courses-body">
+          <tr><td colspan="3" class="table-empty">No courses found.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div id="new-course-dialog" class="dialog-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="new-course-dialog-title">
+  <div class="dialog-card">
+    <div class="dialog-header">
+      <h3 id="new-course-dialog-title">Create Course</h3>
+      <button type="button" class="dialog-close" aria-label="Close" onclick="DialogHelper.close('new-course-dialog')">&times;</button>
+    </div>
+    <form id="new-course-form">
+      <div class="dialog-body stack-form">
+        {% include "common/input.html" with id="course-title" name="title" label="Course Title" placeholder="e.g. Computer Networks" required=True %}
+        {% include "common/input.html" with id="course-slug" name="slug" label="Slug" placeholder="e.g. computer-networks" required=True %}
+        {% include "common/input.html" with id="course-desc" name="description" label="Description" placeholder="Short summary" %}
+        <div id="course-form-error" class="form-error hidden"></div>
+      </div>
+      <div class="dialog-footer actions-row">
+        {% include "common/button.html" with label="Cancel" variant="secondary" onclick="DialogHelper.close('new-course-dialog')" %}
+        {% include "common/button.html" with type="submit" label="Create" variant="primary" %}
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  async function loadAdminSummary() {
+    const noticeEl = document.getElementById('admin-auth-notice');
+    const contentEl = document.getElementById('admin-content');
+    const statusEl = document.getElementById('admin-status');
+    const tbody = document.getElementById('admin-courses-body');
+
+    if (!AuthHelper.isAuthenticated()) {
+      noticeEl.classList.remove('hidden');
+      contentEl.classList.add('hidden');
+      statusEl.textContent = 'Admin authentication required.';
+      return;
+    }
+
+    try {
+      const response = await ApiClient.get('/api/web-admin/summary/');
+      const data = response.data || {};
+      const counts = data.counts || {};
+      document.getElementById('stat-users').textContent = counts.users ?? 0;
+      document.getElementById('stat-courses').textContent = counts.courses ?? 0;
+      document.getElementById('stat-announcements').textContent = counts.announcements ?? 0;
+
+      const courses = data.courses || [];
+      if (courses.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="3" class="table-empty">No courses found.</td></tr>';
+      } else {
+        tbody.innerHTML = courses.map(function (c) {
+          return '<tr><td>' + c.title + '</td><td>' + c.slug + '</td><td>' + c.status + '</td></tr>';
+        }).join('');
+      }
+
+      noticeEl.classList.add('hidden');
+      contentEl.classList.remove('hidden');
+      statusEl.textContent = 'Admin overview ready.';
+    } catch (err) {
+      noticeEl.classList.remove('hidden');
+      contentEl.classList.add('hidden');
+      statusEl.textContent = err.message || 'Admin access denied.';
+    }
+  }
+
+  document.getElementById('new-course-form').addEventListener('submit', async function (event) {
+    event.preventDefault();
+    const errorEl = document.getElementById('course-form-error');
+    errorEl.classList.add('hidden');
+    try {
+      await ApiClient.post('/api/curriculum/courses/', {
+        title: document.getElementById('course-title').value.trim(),
+        slug: document.getElementById('course-slug').value.trim(),
+        description: document.getElementById('course-desc').value.trim(),
+        status: 'published'
+      });
+      DialogHelper.close('new-course-dialog');
+      event.target.reset();
+      loadAdminSummary();
+    } catch (err) {
+      errorEl.textContent = err.message || 'Could not create course.';
+      errorEl.classList.remove('hidden');
+    }
+  });
+
+  document.addEventListener('DOMContentLoaded', loadAdminSummary);
+</script>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ page_title|default:"Computer Science ToolKit" }}</title>
+  <link rel="stylesheet" href="{% static 'css/common.css' %}" />
+</head>
+<body>
+  {% include "common/header.html" %}
+
+  <main class="container main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include "common/footer.html" %}
+
+  <script src="{% static 'js/api.js' %}"></script>
+  <script src="{% static 'js/auth.js' %}"></script>
+  <script src="{% static 'js/dialog.js' %}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
