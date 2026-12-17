@@ -114,12 +114,15 @@ const AuthHelper = (function () {
   function syncProfileUI() {
     const username = localStorage.getItem(USERNAME_KEY) || 'Account';
     const role = localStorage.getItem(ROLE_KEY) || (localStorage.getItem(STAFF_KEY) === '1' ? 'admin' : 'student');
+    const initial = username.charAt(0).toUpperCase();
     const avatarEl = document.getElementById('profile-avatar');
+    const dropAvatarEl = document.getElementById('profile-dropdown-avatar');
     const usernameEl = document.getElementById('profile-username');
     const dropNameEl = document.getElementById('profile-dropdown-name');
     const dropRoleEl = document.getElementById('profile-dropdown-role');
 
-    if (avatarEl) avatarEl.textContent = username.charAt(0).toUpperCase();
+    if (avatarEl) avatarEl.textContent = initial;
+    if (dropAvatarEl) dropAvatarEl.textContent = initial;
     if (usernameEl) usernameEl.textContent = username;
     if (dropNameEl) dropNameEl.textContent = username;
     if (dropRoleEl) dropRoleEl.textContent = role.charAt(0).toUpperCase() + role.slice(1);

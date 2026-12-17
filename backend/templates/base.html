@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{{ page_title|default:"Computer Science ToolKit" }}</title>
-  <link rel="stylesheet" href="{% static 'css/common.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/common.css' %}?v=2" />
 </head>
 <body>
   {% include "common/header.html" %}
@@ -16,9 +16,9 @@
 
   {% include "common/footer.html" %}
 
-  <script src="{% static 'js/api.js' %}"></script>
-  <script src="{% static 'js/auth.js' %}"></script>
-  <script src="{% static 'js/dialog.js' %}"></script>
+  <script src="{% static 'js/api.js' %}?v=2"></script>
+  <script src="{% static 'js/auth.js' %}?v=2"></script>
+  <script src="{% static 'js/dialog.js' %}?v=2"></script>
   {% block scripts %}{% endblock %}
 </body>
 </html>
